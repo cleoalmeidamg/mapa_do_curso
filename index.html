@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trilha Criativa | Criativos em Ação</title>
+<style>
+  :root {
+    --bg-grid: #0B1638;
+    --grid-line: rgba(56, 210, 255, 0.08);
+    --surface-card: #15224D;
+    --surface-card-hover: #1D2E68;
+    --white: #FFFFFF;
+    --text-soft: #D1D8F0;
+    
+    --c1: #38D2FF; 
+    --c2: #FF6B1A; 
+    --c3: #FF3D7F; 
+    --c4: #38E57C; 
+    --c5: #F3C44E; 
+    --c6: #9A4BFF; 
+    --c7: #2CE6C8; 
+    --c8: #FF8A3D; 
+
+    --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-main);
+    background-color: var(--bg-grid);
+    background-image: 
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  header {
+    text-align: center;
+    padding: 2rem 1.25rem 0.5rem;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .course-pill {
+    display: inline-block;
+    background: rgba(243, 196, 78, 0.18);
+    border: 1.5px solid var(--c5);
+    color: var(--c5);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.95rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  h1 span { color: var(--c5); }
+
+  .subtitle {
+    font-size: 0.98rem;
+    color: var(--text-soft);
+    max-width: 68ch;
+    margin: 0 auto;
+    line-height: 1.4;
+  }
+
+  .stage {
+    max-width: 1320px;
+    width: 100%;
+    margin: auto;
+    padding: 1rem 1.5rem 2rem;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .desktop-diagram {
+    width: 100%;
+    max-width: 1240px;
+  }
+
+  .desktop-diagram svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .sector-slice {
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+    transform-origin: 620px 310px;
+  }
+
+  .sector-slice:hover, .sector-slice.active {
+    transform: scale(1.045);
+    filter: brightness(1.12);
+  }
+
+  .connector-group {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .slice-num {
+    fill: #0B1638;
+    font-weight: 900;
+    font-size: 13px;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .slice-title {
+    fill: #0B1638;
+    font-weight: 800;
+    font-size: 12px;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .unit-box-bg {
+    fill: var(--surface-card);
+    stroke-width: 2px;
+    rx: 14px;
+    ry: 14px;
+    transition: fill 0.2s ease, filter 0.2s ease;
+  }
+
+  .connector-group:hover .unit-box-bg,
+  .connector-group.active .unit-box-bg {
+    fill: var(--surface-card-hover);
+    filter: drop-shadow(0 6px 16px rgba(0,0,0,0.5));
+  }
+
+  .box-tag {
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .box-title {
+    fill: #FFFFFF;
+    font-weight: 900;
+    font-size: 14px;
+  }
+
+  .box-exercise {
+    fill: var(--text-soft);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+
+  .mobile-diagram {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .mob-card {
+    background: var(--surface-card);
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    border-left: 6px solid var(--c5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+  }
+
+  .mob-card h3 { font-size: 0.95rem; font-weight: 900; margin-bottom: 0.15rem; }
+  .mob-card p { font-size: 0.8rem; color: var(--text-soft); }
+
+  .mob-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    font-weight: 900;
+    font-size: 0.75rem;
+    color: #0B1638;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .desktop-diagram { display: none; }
+    .mobile-diagram { display: flex; }
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 22, 56, 0.85);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    z-index: 999;
+  }
+
+  .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease-out; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-box {
+    background: #172654;
+    border: 2.5px solid var(--c5);
+    border-radius: 24px;
+    max-width: 580px;
+    width: 100%;
+    padding: 2rem;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.15rem;
+    right: 1.15rem;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: var(--white);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .modal-badge {
+    display: inline-block;
+    padding: 0.28rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: #0B1638;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+
+  .modal-title { font-size: 1.45rem; font-weight: 900; line-height: 1.2; margin-bottom: 0.8rem; }
+  .modal-desc { color: #E2E8F8; font-size: 0.96rem; line-height: 1.55; margin-bottom: 1.2rem; }
+  
+  .modal-section-label {
+    font-size: 0.74rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--c5);
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  .modal-topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+  
+  .topic-chip {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+  }
+
+  .modal-exercise {
+    background: rgba(56, 210, 255, 0.12);
+    border-left: 4px solid var(--c1);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    color: var(--white);
+  }
+
+  .modal-exercise strong { color: var(--c1); }
+
+  footer { text-align: center; padding: 1rem; font-size: 0.8rem; color: var(--text-soft); opacity: 0.85; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="course-pill">Criativos em Ação • Guia de Carreiras da Economia Criativa</span>
+  <h1>Trilha Criativa: <span>Mapa do Curso</span></h1>
+  <p class="subtitle">Explore as oito unidades temáticas. Clique nos setores ou nos boxes laterais para ver os detalhes e exercícios.</p>
+</header>
+
+<main class="stage">
+  <div class="desktop-diagram">
+    <svg id="diagramSvg" viewBox="0 0 1240 620" role="img" aria-label="Mapa interativo da trilha Criativos em Ação"></svg>
+  </div>
+
+  <div class="mobile-diagram" id="mobileList"></div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="mClose" aria-label="Fechar">✕</button>
+    <span class="modal-badge" id="mBadge">Unidade 01</span>
+    <h2 class="modal-title" id="mTitle">Título</h2>
+    <p class="modal-desc" id="mDesc">Descrição.</p>
+    <span class="modal-section-label">Destaques e Participações</span>
+    <div class="modal-topics" id="mTopics"></div>
+    <div class="modal-exercise" id="mExercise"></div>
+  </div>
+</div>
+
+<footer>
+  Fundação Itaú Educação e Trabalho • Instituto KondZilla
+</footer>
+
+<script>
+(function() {
+  const UNITS = [
+    {
+      num: 1, side: "right", row: 0, sliceLine1: "Visão", sliceLine2: "de cria",
+      title: "Visão de cria: seu talento tem valor", shortSub: "Exercício: Meus talentos me guiam",
+      color: "#38D2FF",
+      desc: "Identifique o que é economia criativa no seu cotidiano e como ela se manifesta no contexto brasileiro, compreendendo a importância da singularidade, da autoria e do valor das suas criações.",
+      topics: ["Valor da criação", "Ativo econômico", "Singularidade", "Ana Carla Fonseca", "Juarez Xavier"],
+      exercise: "Meus talentos me guiam, com mapeamento de talentos pessoais, referências culturais e geração de renda."
+    },
+    {
+      num: 2, side: "right", row: 1, sliceLine1: "Tamo", sliceLine2: "junto",
+      title: "Tamo junto: ecossistema criativo", shortSub: "Exercício: Minha rede me apoia",
+      color: "#FF6B1A",
+      desc: "Conheça o ecossistema, os pilares fundamentais e os quatro setores que compõem a economia criativa brasileira, mapeando sua rede de apoio e parcerias estratégicas.",
+      topics: ["Setores conectados", "Inteligência ancestral", "Rede de apoio", "Karla Colares"],
+      exercise: "Minha rede me apoia, com identificação de pessoas, espaços e coletivos que fortalecem sua trajetória."
+    },
+    {
+      num: 3, side: "right", row: 2, sliceLine1: "Criativos", sliceLine2: "tão ON",
+      title: "Criativos tão ON: tecnologias digitais", shortSub: "Exercício: Meu código pro futuro",
+      color: "#FF3D7F",
+      desc: "Entenda como a revolução digital estruturou a economia criativa e por que profissionais da tecnologia também fazem parte do setor criativo, utilizando ferramentas digitais e inteligência artificial com autonomia.",
+      topics: ["Letramento tecnológico", "IA como apoio ao estudo", "Guia de profissões Tech", "Amanda Lins", "Alexandre de Maio", "Tauan Matos"],
+      exercise: "Meu código pro futuro, usando inteligência artificial como apoio para estruturar um plano de estudos."
+    },
+    {
+      num: 4, side: "right", row: 3, sliceLine1: "Do ibope", sliceLine2: "ao hit",
+      title: "Do ibope ao hit: comunicação e mídias", shortSub: "Exercício: Minha mensagem",
+      color: "#38E57C",
+      desc: "Reflita sobre o impacto das tecnologias digitais na comunicação, abordando a transição do analógico para o digital, a construção de comunidades engajadas e as novas profissões do setor.",
+      topics: ["Comunicação descentralizada", "Economia dos criadores", "Fanbase e engajamento", "Glória Maria", "Tico", "Ana Amélia Nunes"],
+      exercise: "Minha mensagem, cobrindo o planejamento completo de comunicação com objetivo, público, canal e propósito."
+    },
+    {
+      num: 5, side: "left", row: 3, sliceLine1: "Deixa", sliceLine2: "marcas",
+      title: "Criatividade deixa marcas", shortSub: "Exercício: Meu talento em cena",
+      color: "#F3C44E",
+      desc: "Saiba como a criatividade transforma espetáculos, turismo, gastronomia e eventos em experiências marcantes, planejando cada detalhe da jornada do público e valorizando identidades territoriais.",
+      topics: ["Despertar emoções", "Jornada do público", "Design de serviços", "Edson Leite", "Cosca", "Ana Amélia Nunes"],
+      exercise: "Meu talento em cena, focado no desenho de uma experiência cultural centrada no acolhimento e na participação."
+    },
+    {
+      num: 6, side: "left", row: 2, sliceLine1: "Produto", sliceLine2: "criativo",
+      title: "Do croqui à estrutura: produto criativo", shortSub: "Exercício: Meu talento se materializa",
+      color: "#9A4BFF",
+      desc: "Examine o processo de transformação de ideias em produtos físicos e digitais nas áreas de moda, arte, design e música, explorando estratégias de transmídia, identidade autoral e precificação justa.",
+      topics: ["Produtos físicos e digitais", "Estratégia transmídia", "Marca pessoal", "Isa Silva", "Tico Fernandes", "Giovanna Heliodoro"],
+      exercise: "Meu talento se materializa, envolvendo a criação de protótipo, definição de canais de venda e cálculo operacional."
+    },
+    {
+      num: 7, side: "left", row: 1, sliceLine1: "Kit de", sliceLine2: "habilidades",
+      title: "Só criar não basta: kit de habilidades", shortSub: "Exercício: Meu painel de habilidades",
+      color: "#2CE6C8",
+      desc: "Analise os diferentes tipos de competências necessárias para atuar no mercado, combinando conhecimentos técnicos, cognitivos, socioemocionais, atitudes e valores para ampliar suas oportunidades.",
+      topics: ["Forças essenciais", "Simulado de competências IET", "Colaboração e escuta", "Jader Rosa"],
+      exercise: "Meu painel de habilidades, trazendo autoavaliação prática e planejamento para fortalecer novas capacidades."
+    },
+    {
+      num: 8, side: "left", row: 0, sliceLine1: "Atleta", sliceLine2: "do corre",
+      title: "Atleta do corre: se prepara e não para", shortSub: "Exercício: Meu portfólio",
+      color: "#FF8A3D",
+      desc: "Relacione os caminhos de formação profissional (cursos livres, técnicos, graduação e pós-graduação) às suas habilidades e ao seu projeto de vida, organizando seu portfólio criativo para o mercado.",
+      topics: ["Itinerários formativos", "Educação profissional", "Estrutura de portfólio", "Fechamento da trilha"],
+      exercise: "Meu portfólio, com organização de apresentação pessoal, habilidades, projetos e próximos passos."
+    }
+  ];
+
+  const svg = document.getElementById('diagramSvg');
+  const mobileList = document.getElementById('mobileList');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const mClose = document.getElementById('mClose');
+  const mBadge = document.getElementById('mBadge');
+  const mTitle = document.getElementById('mTitle');
+  const mDesc = document.getElementById('mDesc');
+  const mTopics = document.getElementById('mTopics');
+  const mExercise = document.getElementById('mExercise');
+
+  const cx = 620, cy = 310, rOuter = 235, rInner = 62;
+  const stepAngle = 360 / 8;
+  const rowY = [115, 245, 375, 505];
+
+  function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
+    const rad = (angleInDegrees - 90) * Math.PI / 180.0;
+    return { x: centerX + (radius * Math.cos(rad)), y: centerY + (radius * Math.sin(rad)) };
+  }
+
+  function createWedgePath(startAngle, endAngle) {
+    const sOut = polarToCartesian(cx, cy, rOuter, endAngle);
+    const eOut = polarToCartesian(cx, cy, rOuter, startAngle);
+    const sIn = polarToCartesian(cx, cy, rInner, endAngle);
+    const eIn = polarToCartesian(cx, cy, rInner, startAngle);
+    return ["M", sOut.x, sOut.y, "A", rOuter, rOuter, 0, 0, 0, eOut.x, eOut.y, "L", eIn.x, eIn.y, "A", rInner, rInner, 0, 0, 1, sIn.x, sIn.y, "Z"].join(" ");
+  }
+
+  function openUnitModal(unit) {
+    mBadge.textContent = `Unidade 0${unit.num} de 08`;
+    mBadge.style.background = unit.color;
+    mTitle.textContent = unit.title;
+    mDesc.textContent = unit.desc;
+    mTopics.innerHTML = unit.topics.map(t => `<span class="topic-chip">${t}</span>`).join('');
+    mExercise.innerHTML = `<strong>Exercício Prático:</strong> ${unit.exercise}`;
+    modalOverlay.classList.add('open');
+  }
+
+  function setHighlight(num, state) {
+    const slice = svg.querySelector(`.sector-slice[data-num="${num}"]`);
+    const conn = svg.querySelector(`.connector-group[data-num="${num}"]`);
+    if (slice) slice.classList.toggle('active', state);
+    if (conn) conn.classList.toggle('active', state);
+  }
+
+  UNITS.forEach((u, idx) => {
+    const startAngle = idx * stepAngle;
+    const endAngle = startAngle + stepAngle;
+    const midAngle = startAngle + stepAngle / 2;
+    const labelPos = polarToCartesian(cx, cy, (rOuter + rInner) / 2 + 8, midAngle);
+
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("class", "sector-slice");
+    g.setAttribute("data-num", u.num);
+
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", createWedgePath(startAngle, endAngle));
+    path.setAttribute("fill", u.color);
+    path.setAttribute("stroke", "#0B1638");
+    path.setAttribute("stroke-width", "2.5");
+
+    const txtNum = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    txtNum.setAttribute("x", labelPos.x);
+    txtNum.setAttribute("y", labelPos.y - 12);
+    txtNum.setAttribute("class", "slice-num");
+    txtNum.textContent = `0${u.num}`;
+
+    const txt1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    txt1.setAttribute("x", labelPos.x);
+    txt1.setAttribute("y", labelPos.y + 4);
+    txt1.setAttribute("class", "slice-title");
+    txt1.textContent = u.sliceLine1;
+
+    const txt2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    txt2.setAttribute("x", labelPos.x);
+    txt2.setAttribute("y", labelPos.y + 19);
+    txt2.setAttribute("class", "slice-title");
+    txt2.textContent = u.sliceLine2;
+
+    g.appendChild(path); g.appendChild(txtNum); g.appendChild(txt1); g.appendChild(txt2);
+    g.addEventListener('mouseenter', () => setHighlight(u.num, true));
+    g.addEventListener('mouseleave', () => setHighlight(u.num, false));
+    g.addEventListener('click', () => openUnitModal(u));
+    svg.appendChild(g);
+  });
+
+  const centerCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  centerCircle.setAttribute("cx", cx); centerCircle.setAttribute("cy", cy);
+  centerCircle.setAttribute("r", rInner); centerCircle.setAttribute("fill", "#FFFFFF");
+  svg.appendChild(centerCircle);
+
+  UNITS.forEach((u, idx) => {
+    const startAngle = idx * stepAngle;
+    const midAngle = startAngle + stepAngle / 2;
+    const y = rowY[u.row];
+    const anchorOnCircle = polarToCartesian(cx, cy, rOuter - 4, midAngle);
+
+    const isRight = u.side === "right";
+    const boxX = isRight ? 915 : 125;
+    const boxWidth = 200;
+    const boxHeight = 72;
+    const boxY = y - 36;
+    const lineEndX = isRight ? boxX : boxX + boxWidth;
+
+    const cg = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    cg.setAttribute("class", "connector-group");
+    cg.setAttribute("data-num", u.num);
+
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", anchorOnCircle.x); line.setAttribute("y1", y);
+    line.setAttribute("x2", lineEndX); line.setAttribute("y2", y);
+    line.setAttribute("stroke", u.color); line.setAttribute("stroke-width", "2.5");
+
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("cx", isRight ? boxX : boxX + boxWidth); dot.setAttribute("cy", y);
+    dot.setAttribute("r", "5"); dot.setAttribute("fill", u.color);
+
+    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    rect.setAttribute("x", boxX); rect.setAttribute("y", boxY);
+    rect.setAttribute("width", boxWidth); rect.setAttribute("height", boxHeight);
+    rect.setAttribute("stroke", u.color);
+    rect.setAttribute("class", "unit-box-bg");
+
+    const tag = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    tag.setAttribute("x", boxX + 14); tag.setAttribute("y", boxY + 20);
+    tag.setAttribute("fill", u.color); tag.setAttribute("class", "box-tag");
+    tag.textContent = `Unidade 0${u.num}`;
+
+    const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    title.setAttribute("x", boxX + 14); title.setAttribute("y", boxY + 40);
+    title.setAttribute("class", "box-title");
+    title.textContent = u.title.split(":")[0];
+
+    const sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    sub.setAttribute("x", boxX + 14); sub.setAttribute("y", boxY + 57);
+    sub.setAttribute("class", "box-exercise");
+    sub.textContent = u.shortSub.replace("Exercício: ", "🎯 ");
+
+    cg.appendChild(line); cg.appendChild(dot); cg.appendChild(rect);
+    cg.appendChild(tag); cg.appendChild(title); cg.appendChild(sub);
+
+    cg.addEventListener('mouseenter', () => setHighlight(u.num, true));
+    cg.addEventListener('mouseleave', () => setHighlight(u.num, false));
+    cg.addEventListener('click', () => openUnitModal(u));
+    svg.appendChild(cg);
+
+    const mCard = document.createElement('div');
+    mCard.className = 'mob-card';
+    mCard.style.borderLeftColor = u.color;
+    mCard.innerHTML = `
+      <div>
+        <h3>Unidade 0${u.num}: ${u.title.split(":")[0]}</h3>
+        <p>${u.shortSub}</p>
+      </div>
+      <button type="button" class="mob-btn" style="background:${u.color}">+ info</button>
+    `;
+    mCard.addEventListener('click', () => openUnitModal(u));
+    mobileList.appendChild(mCard);
+  });
+
+  mClose.addEventListener('click', () => modalOverlay.classList.remove('open'));
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) modalOverlay.classList.remove('open');
+  });
+})();
+</script>
+</body>
+</html>
